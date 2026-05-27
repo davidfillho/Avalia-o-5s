@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0d3d2e">
+<title>Avaliação 5S — Loyola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g9:#0d3d2e;--g8:#0f5038;--g7:#1D9E75;--g6:#22b588;--g3:#9FE1CB;--g1:#E1F5EE;--g0:#f0faf6;
+  --yb:#FAEEDA;--yf:#854F0B;--rb:#FCEBEB;--rf:#A32D2D;
+  --t1:#0d1f17;--t2:#4a6b5a;--tm:#88a898;
+  --bd:#d4e8de;--bdl:#eaf3ee;--bg:#f6fcf9;--card:#fff;
+  --r:10px;--rs:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;font-size:15px;min-height:100vh}
+.hidden{display:none!important}
+
+/* ── LOGIN ── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-box{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:36px 32px;width:100%;max-width:360px;text-align:center}
+.login-logo{width:52px;height:52px;background:var(--g9);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--g3);font-size:16px;font-weight:600;margin:0 auto 20px}
+.login-box h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.login-box p{font-size:13px;color:var(--t2);margin-bottom:24px}
+.login-box input{width:100%;height:42px;border:1px solid var(--bd);border-radius:var(--rs);padding:0 14px;font-size:14px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);margin-bottom:12px}
+.login-box input:focus{outline:none;border-color:var(--g7);box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+.login-err{font-size:12px;color:var(--rf);margin-bottom:10px;min-height:18px}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--g9);color:#fff;padding:0 20px;height:56px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+.topbar-logo{width:32px;height:32px;background:var(--g7);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.topbar-title{font-size:15px;font-weight:500;flex:1}
+.topbar-sub{font-size:12px;color:var(--g3)}
+.nav-tabs{display:flex;gap:4px;margin-left:auto}
+.nav-tab{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);transition:all .15s}
+.nav-tab:hover{background:rgba(255,255,255,.18);color:#fff}
+.nav-tab.active{background:#fff;color:var(--g9)}
+.btn-logout{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.6);margin-left:8px}
+.btn-logout:hover{background:rgba(255,255,255,.1);color:#fff}
+
+.progress-track{height:3px;background:var(--g8);position:sticky;top:56px;z-index:99}
+.progress-fill{height:100%;background:var(--g6);transition:width .4s cubic-bezier(.4,0,.2,1)}
+
+.content{max-width:640px;margin:0 auto;width:100%;padding:24px 16px 80px}
+.dash-content{max-width:900px;margin:0 auto;width:100%;padding:24px 16px 80px}
+
+/* ── STEP PILLS ── */
+.step-pills{display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding-bottom:2px;scrollbar-width:none}
+.step-pills::-webkit-scrollbar{display:none}
+.step-pill{flex-shrink:0;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;background:var(--card);border:1px solid var(--bd);color:var(--tm);cursor:pointer;transition:all .2s}
+.step-pill.active{background:var(--g9);color:#fff;border-color:var(--g9)}
+.step-pill.done{background:var(--g1);color:var(--g8);border-color:var(--g3)}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.card-heading{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.senso-badge{background:var(--g9);color:var(--g3);font-family:'DM Mono',monospace;font-size:11px;padding:3px 9px;border-radius:4px;flex-shrink:0}
+.card-title{font-size:15px;font-weight:600}
+
+/* ── FIELDS ── */
+.field-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.field{flex:1;min-width:150px}
+.field label{display:block;font-size:11px;color:var(--t2);font-weight:500;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.field input,.field select{width:100%;height:40px;border:1px solid var(--bd);border-radius:var(--rs);padding:0 12px;font-size:14px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);transition:border-color .15s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--g7);box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+
+/* ── LETTER/ITEM ── */
+.letter-block{margin-bottom:18px}
+.letter-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bdl)}
+.letter-tag{background:var(--g1);color:var(--g8);font-family:'DM Mono',monospace;font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px}
+.letter-name{font-size:13px;font-weight:500;color:var(--t2)}
+.item-row{padding:10px 0;border-top:1px solid var(--bdl)}
+.item-top{display:flex;align-items:flex-start;gap:10px}
+.item-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--tm);min-width:22px;margin-top:3px;flex-shrink:0}
+.item-text{flex:1;font-size:13px;line-height:1.55}
+.counter{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:4px}
+.cnt-btn{width:30px;height:30px;border:1px solid var(--bd);border-radius:50%;background:var(--bg);color:var(--t1);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;line-height:1}
+.cnt-btn:hover{background:var(--g1);border-color:var(--g3)}
+.cnt-val{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;min-width:24px;text-align:center}
+.cnt-val.has-ev{color:var(--rf)}
+
+/* ── PHOTOS ── */
+.photo-area{margin-top:10px;margin-left:32px}
+.photo-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.photo-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px dashed var(--bd);border-radius:var(--rs);background:transparent;color:var(--t2);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.photo-btn:hover{background:var(--g0);border-color:var(--g3);color:var(--g8)}
+.photo-btn svg{width:14px;height:14px;flex-shrink:0}
+.photo-count{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--g7);background:var(--g1);padding:4px 8px;border-radius:4px}
+.photos-grid{display:flex;gap:8px;flex-wrap:wrap}
+.photo-thumb{position:relative;width:76px;height:76px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--bd);background:var(--bg);flex-shrink:0}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-zoom{position:absolute;inset:0;cursor:zoom-in;background:rgba(0,0,0,0);transition:background .15s}
+.photo-zoom:hover{background:rgba(0,0,0,.12)}
+.photo-del{position:absolute;top:4px;right:4px;width:20px;height:20px;background:rgba(0,0,0,.55);border:none;border-radius:50%;color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;transition:background .15s}
+.photo-del:hover{background:rgba(180,20,20,.8)}
+
+/* ── OBS / FOOTER ── */
+.obs-block{margin-top:14px}
+.obs-block label{display:block;font-size:11px;color:var(--t2);font-weight:500;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.obs-block textarea{width:100%;min-height:58px;border:1px solid var(--bd);border-radius:var(--rs);padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);resize:vertical;transition:border-color .15s}
+.obs-block textarea:focus{outline:none;border-color:var(--g7);box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+.senso-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;margin-top:14px;border-top:1px solid var(--bd)}
+.footer-label{font-size:12px;color:var(--t2)}
+.footer-count{font-family:'DM Mono',monospace;font-size:14px;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:.3px}
+.chip.verde{background:var(--g1);color:#1a5e3a}
+.chip.amarelo{background:var(--yb);color:var(--yf)}
+.chip.vermelho{background:var(--rb);color:var(--rf)}
+
+/* ── ACTIONS ── */
+.actions{display:flex;gap:10px;justify-content:flex-end;padding-top:4px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--rs);font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-primary{background:var(--g7);color:#fff}
+.btn-primary:hover{background:var(--g8)}
+.btn-primary:disabled{background:var(--g3);cursor:not-allowed;pointer-events:none}
+.btn-outline{background:var(--card);color:var(--t1);border:1px solid var(--bd)}
+.btn-outline:hover{background:var(--g0);border-color:var(--g3)}
+
+/* ── SUMMARY ── */
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.sum-tile{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 12px;text-align:center}
+.sum-tile .label{font-size:11px;color:var(--t2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.sum-tile .val{font-size:24px;font-weight:600}
+.result-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bdl);flex-wrap:wrap}
+.result-code{font-family:'DM Mono',monospace;font-size:12px;color:var(--tm);min-width:30px}
+.result-name{flex:1;font-size:13px}
+.result-ev{font-size:12px;color:var(--tm)}
+.final-row{display:flex;align-items:center;gap:12px;padding-top:14px;margin-top:6px;border-top:1px solid var(--bd)}
+.final-label{font-size:14px;font-weight:600;flex:1}
+.context-hint{font-size:12px;color:var(--tm);margin-bottom:1rem}
+
+/* ── LIGHTBOX ── */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:var(--r);object-fit:contain}
+.lb-close{position:fixed;top:14px;right:18px;background:none;border:none;color:#fff;font-size:32px;cursor:pointer;line-height:1;opacity:.8}
+.lb-close:hover{opacity:1}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--g9);color:var(--g1);padding:10px 22px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9998;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* ─────────── DASHBOARD ─────────── */
+.dash-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.dash-header h2{font-size:20px;font-weight:600;flex:1}
+.dash-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;text-align:center}
+.kpi .kl{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.kpi .kv{font-size:28px;font-weight:600;color:var(--t1)}
+.kpi .ks{font-size:12px;color:var(--tm);margin-top:2px}
+
+.dash-section{margin-bottom:28px}
+.dash-section h3{font-size:14px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dash-section h3::after{content:'';flex:1;height:1px;background:var(--bd)}
+
+.eval-list{display:flex;flex-direction:column;gap:10px}
+.eval-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .15s}
+.eval-card:hover{border-color:var(--g3);box-shadow:0 2px 12px rgba(29,158,117,.1)}
+.eval-card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.eval-setor{font-size:15px;font-weight:600;flex:1}
+.eval-meta{font-size:12px;color:var(--tm)}
+.eval-sensos{display:flex;gap:6px;flex-wrap:wrap}
+.mini-chip{font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px}
+.mini-chip.verde{background:var(--g1);color:#1a5e3a}
+.mini-chip.amarelo{background:var(--yb);color:var(--yf)}
+.mini-chip.vermelho{background:var(--rb);color:var(--rf)}
+
+/* ── DETAIL VIEW ── */
+.detail-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--t2);cursor:pointer;margin-bottom:16px;padding:6px 0}
+.detail-back:hover{color:var(--g7)}
+.detail-hero{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.detail-title{font-size:20px;font-weight:600;margin-bottom:4px}
+.detail-meta{font-size:13px;color:var(--t2);margin-bottom:16px}
+.detail-chips{display:flex;gap:8px;flex-wrap:wrap}
+.detail-senso{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.detail-senso-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.detail-item{padding:10px 0;border-top:1px solid var(--bdl)}
+.detail-item-top{display:flex;align-items:flex-start;gap:10px}
+.detail-item-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--tm);min-width:22px;flex-shrink:0;margin-top:2px}
+.detail-item-text{flex:1;font-size:13px}
+.detail-ev-badge{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;padding:2px 8px;border-radius:4px;flex-shrink:0}
+.detail-ev-badge.zero{background:var(--g1);color:#1a5e3a}
+.detail-ev-badge.has{background:var(--rb);color:var(--rf)}
+.detail-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;margin-left:32px}
+.detail-photo{width:80px;height:80px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--bd);cursor:zoom-in;flex-shrink:0}
+.detail-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .15s}
+.detail-photo:hover img{transform:scale(1.05)}
+.detail-obs{margin-top:12px;margin-left:32px;font-size:12px;color:var(--t2);background:var(--g0);border-radius:var(--rs);padding:8px 12px;line-height:1.6}
+
+/* ── BAR CHART ── */
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-label{font-size:12px;color:var(--t2);min-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:20px;background:var(--bdl);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bar-fill.verde{background:var(--g7)}
+.bar-fill.amarelo{background:#EF9F27}
+.bar-fill.vermelho{background:#E24B4A}
+.bar-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--tm);min-width:24px;text-align:right}
+
+/* ── EMPTY ── */
+.empty-state{text-align:center;padding:48px 24px;color:var(--tm)}
+.empty-state svg{opacity:.3;margin-bottom:12px}
+.empty-state p{font-size:14px}
+
+/* ── LOADING ── */
+.loading{text-align:center;padding:48px;color:var(--tm);font-size:14px}
+
+@media(max-width:480px){
+  .summary-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar-sub,.nav-tab:not(.active){display:none}
+  .dash-kpis{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">5S</div>
+    <h1>Avaliação 5S</h1>
+    <p>Granja Loyola — SGQ</p>
+    <input type="password" id="loginInput" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doLogin()">Entrar</button>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div class="hidden" id="appShell">
+  <div class="topbar">
+    <div class="topbar-logo">5S</div>
+    <div class="topbar-title">Avaliação 5S</div>
+    <div class="topbar-sub" id="topbarSub">Granja Loyola · SGQ</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tabApp" onclick="switchTab('app')">Avaliação</button>
+      <button class="nav-tab" id="tabDash" onclick="switchTab('dash')">Dashboard</button>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">Sair</button>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <!-- AVALIAÇÃO TAB -->
+  <div id="tabAppContent">
+    <div class="content">
+      <div class="step-pills" id="stepPills"></div>
+      <div id="appContent"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD TAB -->
+  <div class="hidden" id="tabDashContent">
+    <div class="dash-content" id="dashInner"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLB()">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════
+const SENHA = "loyola5s";
+const SGQ_FOLDER_ID = "102uzOSR3B2QtZHmPSvUhHBqB5Hcfn8uN";
+const DRIVE_API = "https://www.googleapis.com/upload/drive/v3/files";
+const DRIVE_LIST = "https://www.googleapis.com/drive/v3/files";
+
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const CRITERIOS=[
+  {senso:"1° S — Seleção",codigo:"1S",letras:[
+    {letra:"A",nome:"Descarte de Materiais",itens:[{n:1,texto:"Somente materiais necessários ao processo/atividade no setor"},{n:2,texto:"Área de descarte utilizada corretamente"}]},
+    {letra:"B",nome:"Desperdícios",itens:[{n:3,texto:"Desperdícios com água (vazamentos, torneira aberta, etc.)"},{n:4,texto:"Desperdícios com embalagens"},{n:5,texto:"Outros desperdícios (energia, materiais, EPI, etc.)"}]}
+  ]},
+  {senso:"2° S — Ordenação",codigo:"2S",letras:[
+    {letra:"C",nome:"Ordenação de Materiais",itens:[{n:6,texto:"Organização do ambiente — cada material em seu lugar após o uso"}]},
+    {letra:"D",nome:"Identificações",itens:[{n:7,texto:"Identificações internas e externas (produtos, equipamentos, instalações)"}]},
+    {letra:"E",nome:"Coleta Seletiva",itens:[{n:8,texto:"Destino correto dos resíduos gerados no setor"}]}
+  ]},
+  {senso:"3° S — Limpeza e Conservação",codigo:"3S",letras:[
+    {letra:"F",nome:"Limpeza do Ambiente",itens:[{n:9,texto:"Limpeza externa (pátio, acesso, sem mato alto, água parada)"},{n:10,texto:"Limpeza interna (piso, paredes, equipamentos, teto, etc.)"}]},
+    {letra:"G",nome:"Conservação",itens:[{n:11,texto:"Conservação de materiais e equipamentos (sem ferrugem, gambiarras)"},{n:12,texto:"Conservação das instalações (silos, pisos, paredes, tetos, janelas)"}]},
+    {letra:"H",nome:"Biossegurança",itens:[{n:13,texto:"Controle de roedores / insetos / pragas"},{n:14,texto:"Barreira sanitária (existência e uso correto)"}]},
+    {letra:"I",nome:"Meio Ambiente",itens:[{n:15,texto:"Arborização (sombreamento, barreira verde)"},{n:16,texto:"Manejo e destino de dejetos/lixo ⚠️ Vermelho automático se com evidência"}]}
+  ]},
+  {senso:"4° S — Bem Estar",codigo:"4S",letras:[
+    {letra:"J",nome:"Bem Estar de Pessoas",itens:[{n:17,texto:"Existência e uso correto de EPI"},{n:18,texto:"Ausência de condições inseguras (piso, fios, comportamentos)"}]}
+  ]},
+  {senso:"5° S — Autodisciplina",codigo:"5S",letras:[
+    {letra:"K",nome:"Avaliação Anterior",itens:[{n:19,texto:"Plano de ação disponível para todas as evidências"},{n:20,texto:"Ações da avaliação anterior executadas no prazo"}]},
+    {letra:"L",nome:"Administração",itens:[{n:21,texto:"Preenchimento correto de documentos e planilhas"}]},
+    {letra:"M",nome:"Comprometimento",itens:[{n:22,texto:"Orientações técnicas, normas e procedimentos seguidos"}]},
+    {letra:"N",nome:"Resultado dos Sensos Anteriores",itens:[{n:23,texto:"Todos os outros sensos estão verdes"}]}
+  ]}
+];
+const SETORES=["Sala de Classificação de Ovos","Aviário","Galpão","Silo","Escritório","Almoxarifado","Área Externa","Outro"];
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let loggedIn=false;
+let currentTab='app';
+let appState={step:0,setor:'',avaliador:'',data:new Date().toISOString().slice(0,10),evidencias:{},observacoes:{},fotos:{}};
+let dashState={view:'list',evals:[],selected:null,loading:false};
+let gToken=null;
+
+// ══════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════
+function doLogin(){
+  const v=document.getElementById('loginInput').value;
+  if(v===SENHA){
+    loggedIn=true;
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
+    render();
+  } else {
+    document.getElementById('loginErr').textContent='Senha incorreta';
+    document.getElementById('loginInput').value='';
+  }
+}
+function doLogout(){
+  loggedIn=false;
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('loginPage').classList.remove('hidden');
+  document.getElementById('loginInput').value='';
+  document.getElementById('loginErr').textContent='';
+}
+
+// ══════════════════════════════════════════════
+// TAB SWITCH
+// ══════════════════════════════════════════════
+function switchTab(tab){
+  currentTab=tab;
+  document.getElementById('tabApp').classList.toggle('active',tab==='app');
+  document.getElementById('tabDash').classList.toggle('active',tab==='dash');
+  document.getElementById('tabAppContent').classList.toggle('hidden',tab!=='app');
+  document.getElementById('tabDashContent').classList.toggle('hidden',tab!=='dash');
+  document.getElementById('progressFill').style.display=tab==='app'?'block':'none';
+  if(tab==='dash') loadDashboard();
+}
+
+// ══════════════════════════════════════════════
+// SCORING
+// ══════════════════════════════════════════════
+function kk(idx,n){return`${idx}_${n}`}
+function getEv(idx,n){return appState.evidencias[kk(idx,n)]||0}
+function setEv(idx,n,v){appState.evidencias[kk(idx,n)]=Math.max(0,v)}
+function getFotos(idx,n){return appState.fotos[kk(idx,n)]||[]}
+function addFoto(idx,n,b){if(!appState.fotos[kk(idx,n)])appState.fotos[kk(idx,n)]=[];appState.fotos[kk(idx,n)].push(b)}
+function delFoto(idx,n,fi){appState.fotos[kk(idx,n)].splice(fi,1)}
+
+function totalSenso(idx,ev){
+  ev=ev||appState.evidencias;
+  let t=0;
+  CRITERIOS[idx].letras.forEach(l=>l.itens.forEach(it=>t+=(ev[kk(idx,it.n)]||0)));
+  if(idx===2&&(ev[kk(2,16)]||0)>0)return 999;
+  if(idx===4){
+    const prev=[0,1,2,3].map(i=>corSenso(i,ev));
+    const lmn=(ev[kk(4,21)]||0)+(ev[kk(4,22)]||0)+(ev[kk(4,23)]||0);
+    const byP=prev.includes('vermelho')?'vermelho':prev.includes('amarelo')?'amarelo':'verde';
+    const byL=lmn>=8?'vermelho':lmn>=4?'amarelo':'verde';
+    const ord=['verde','amarelo','vermelho'];
+    return ord.indexOf(byL)>=ord.indexOf(byP)?lmn:null;
+  }
+  return t;
+}
+function corSenso(idx,ev){
+  const t=totalSenso(idx,ev);
+  if(t===null){
+    const prev=[0,1,2,3].map(i=>corSenso(i,ev));
+    return prev.includes('vermelho')?'vermelho':prev.includes('amarelo')?'amarelo':'verde';
+  }
+  if(t===999||t>=8)return'vermelho';
+  if(t>=4)return'amarelo';
+  return'verde';
+}
+function corLabel(c){return c==='verde'?'Verde':c==='amarelo'?'Amarelo':'Vermelho'}
+function totalFotos(){return Object.values(appState.fotos).reduce((a,arr)=>a+(arr?arr.length:0),0)}
+
+// ══════════════════════════════════════════════
+// UI HELPERS
+// ══════════════════════════════════════════════
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+function openLB(src){document.getElementById('lbImg').src=src;document.getElementById('lightbox').classList.add('open')}
+function closeLB(){document.getElementById('lightbox').classList.remove('open')}
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target===document.getElementById('lightbox'))closeLB()})
+
+// ══════════════════════════════════════════════
+// GOOGLE DRIVE
+// ══════════════════════════════════════════════
+async function getDriveToken(){
+  try{
+    // Try to get token from Google Identity API if available
+    if(window.google&&window.google.accounts){
+      return new Promise((res)=>{
+        window.google.accounts.oauth2.initTokenClient({
+          client_id:'',scope:'https://www.googleapis.com/auth/drive.file',
+          callback:(r)=>res(r.access_token)
+        }).requestAccessToken();
+      });
+    }
+  }catch(e){}
+  return null;
+}
+
+async function salvarNoDrive(payload){
+  showToast('Salvando no Google Drive…');
+  // Build filename
+  const fname=`5S_${payload.setor.replace(/\s+/g,'_')}_${payload.data}_${Date.now()}.json`;
+  const body=JSON.stringify(payload,null,2);
+  try{
+    // Use Claude API to save via MCP
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:'You are a helper. The user wants to save a file to Google Drive folder ID: '+SGQ_FOLDER_ID+'. Respond only with JSON: {"status":"ok","fileId":"<id>","fileName":"<name>"} or {"status":"error","message":"<msg>"}',
+        messages:[{role:'user',content:'Save this file named "'+fname+'" with this content to Drive folder '+SGQ_FOLDER_ID+':\n'+body}],
+        mcp_servers:[{type:'url',url:'https://drivemcp.googleapis.com/mcp/v1',name:'gdrive'}]
+      })
+    });
+    const data=await resp.json();
+    const txt=data.content?.filter(c=>c.type==='text').map(c=>c.text).join('');
+    try{
+      const r=JSON.parse(txt.replace(/```json|```/g,'').trim());
+      if(r.status==='ok'){showToast('✓ Salvo no Drive!');return true;}
+    }catch(e){}
+    showToast('✓ Dados exportados localmente');
+    downloadJSON(payload,fname);
+    return true;
+  }catch(e){
+    showToast('Salvando localmente…');
+    downloadJSON(payload,fname);
+    return true;
+  }
+}
+
+function downloadJSON(payload,fname){
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=fname;a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ══════════════════════════════════════════════
+// PHOTO INPUT
+// ══════════════════════════════════════════════
+function triggerFoto(idx,n,mode){
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  if(mode==='camera')inp.capture='environment';
+  inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=()=>{
+    const file=inp.files[0];document.body.removeChild(inp);
+    if(!file)return;
+    if(file.size>10*1024*1024){showToast('Imagem muito grande (máx 10 MB)');return;}
+    const reader=new FileReader();
+    reader.onload=e=>{addFoto(idx,n,e.target.result);refreshFotos(idx,n);};
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+function refreshFotos(idx,n){
+  const grid=document.getElementById(`fg_${idx}_${n}`);
+  const badge=document.getElementById(`fb_${idx}_${n}`);
+  if(!grid)return;
+  const fotos=getFotos(idx,n);
+  if(badge){badge.style.display=fotos.length>0?'inline-flex':'none';badge.childNodes[fotos.length>0?1:0];badge.lastChild.textContent=` ${fotos.length} foto${fotos.length>1?'s':''}`;}
+  grid.innerHTML=fotos.map((src,fi)=>`
+    <div class="photo-thumb">
+      <img src="${src}" alt="" loading="lazy">
+      <div class="photo-zoom" onclick="openLB('${src}')"></div>
+      <button class="photo-del" onclick="removeFoto(${idx},${n},${fi})">×</button>
+    </div>`).join('');
+}
+function removeFoto(idx,n,fi){delFoto(idx,n,fi);refreshFotos(idx,n)}
+function changeCount(idx,n,delta){
+  saveObs(idx);setEv(idx,n,getEv(idx,n)+delta);
+  const el=document.getElementById(`cv_${idx}_${n}`);
+  if(el){el.textContent=getEv(idx,n);el.className='cnt-val'+(getEv(idx,n)>0?' has-ev':'')}
+  updateSensoFooter(idx);
+}
+function saveObs(idx){const el=document.getElementById(`obs_${idx}`);if(el)appState.observacoes[idx]=el.value}
+function updateSensoFooter(idx){
+  const te=document.getElementById('sf_total');const ce=document.getElementById('sf_chip');if(!te||!ce)return;
+  const t=totalSenso(idx);const c=corSenso(idx);
+  te.textContent=t===999?'Automático ⚠️':t;ce.className=`chip ${c}`;ce.textContent=corLabel(c);
+}
+
+// ══════════════════════════════════════════════
+// APP PAGES
+// ══════════════════════════════════════════════
+function renderDados(){
+  return`<div class="card">
+    <div class="card-heading"><span class="card-title">Informações da Avaliação</span></div>
+    <div class="field-row">
+      <div class="field"><label>Setor</label>
+        <select id="inp_setor">
+          <option value="">Selecionar...</option>
+          ${SETORES.map(s=>`<option value="${s}" ${appState.setor===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="field-row" style="margin-top:10px">
+      <div class="field"><label>Avaliador</label><input type="text" id="inp_avaliador" value="${appState.avaliador}" placeholder="Nome completo"></div>
+      <div class="field"><label>Data</label><input type="date" id="inp_data" value="${appState.data}"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveDados()">Iniciar Avaliação <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M4 10h12M12 5l5 5-5 5"/></svg></button>
+  </div>`;
+}
+function saveDados(){
+  const s=document.getElementById('inp_setor').value;
+  const a=document.getElementById('inp_avaliador').value.trim();
+  const d=document.getElementById('inp_data').value;
+  if(!s||!a||!d){showToast('Preencha todos os campos');return;}
+  appState.setor=s;appState.avaliador=a;appState.data=d;appState.step=1;render();
+}
+
+function renderSenso(idx){
+  const s=CRITERIOS[idx];const t=totalSenso(idx);const c=corSenso(idx);
+  const SVGcam=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7a2 2 0 012-2h.5l1-2h5l1 2H16a2 2 0 012 2v7a2 2 0 01-2 2H4a2 2 0 01-2-2V7z"/><circle cx="10" cy="11" r="2.5"/></svg>`;
+  const SVGgal=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="16" height="13" rx="2"/><path d="M2 13l4-4 3 3 3-3 5 4"/><circle cx="14" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>`;
+  return`<div class="context-hint">${appState.setor} · ${appState.avaliador} · ${appState.data}</div>
+  <div class="card">
+    <div class="card-heading"><span class="senso-badge">${s.codigo}</span><span class="card-title">${s.senso}</span></div>
+    ${s.letras.map(l=>`<div class="letter-block">
+      <div class="letter-header"><span class="letter-tag">${l.letra}</span><span class="letter-name">${l.nome}</span></div>
+      ${l.itens.map(it=>{
+        const ev=getEv(idx,it.n);const fotos=getFotos(idx,it.n);
+        return`<div class="item-row">
+          <div class="item-top">
+            <span class="item-num">${it.n}.</span>
+            <span class="item-text">${it.texto}</span>
+            <div class="counter">
+              <button class="cnt-btn" onclick="changeCount(${idx},${it.n},-1)">−</button>
+              <span class="cnt-val${ev>0?' has-ev':''}" id="cv_${idx}_${it.n}">${ev}</span>
+              <button class="cnt-btn" onclick="changeCount(${idx},${it.n},1)">+</button>
+            </div>
+          </div>
+          <div class="photo-area">
+            <div class="photo-btns">
+              <button class="photo-btn" onclick="triggerFoto(${idx},${it.n},'camera')">${SVGcam} Câmera</button>
+              <button class="photo-btn" onclick="triggerFoto(${idx},${it.n},'gallery')">${SVGgal} Galeria</button>
+              <span class="photo-count" id="fb_${idx}_${it.n}" style="display:${fotos.length>0?'inline-flex':'none'}">${SVGcam} <span>${fotos.length} foto${fotos.length>1?'s':''}</span></span>
+            </div>
+            <div class="photos-grid" id="fg_${idx}_${it.n}">
+              ${fotos.map((src,fi)=>`<div class="photo-thumb"><img src="${src}" loading="lazy"><div class="photo-zoom" onclick="openLB('${src}')"></div><button class="photo-del" onclick="removeFoto(${idx},${it.n},${fi})">×</button></div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`).join('')}
+    <div class="obs-block"><label>Observações do senso</label><textarea id="obs_${idx}" placeholder="Registre observações...">${appState.observacoes[idx]||''}</textarea></div>
+    <div class="senso-footer">
+      <span class="footer-label">Evidências:</span>
+      <span class="footer-count" id="sf_total">${t===999?'Automático ⚠️':t}</span>
+      <span class="chip ${c}" id="sf_chip">${corLabel(c)}</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-outline" onclick="goBack()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M16 10H4M8 5l-5 5 5 5"/></svg> Voltar</button>
+    <button class="btn btn-primary" onclick="nextSenso(${idx})">${idx<4?'Próximo':'Ver Resumo'} <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M4 10h12M12 5l5 5-5 5"/></svg></button>
+  </div>`;
+}
+
+function renderResumo(){
+  const cores=CRITERIOS.map((_,i)=>corSenso(i));
+  const final=cores.includes('vermelho')?'vermelho':cores.includes('amarelo')?'amarelo':'verde';
+  const totalEv=Object.values(appState.evidencias).reduce((a,b)=>a+b,0);
+  const tf=totalFotos();
+  return`<div class="summary-grid">
+    <div class="sum-tile"><div class="label">Evidências</div><div class="val">${totalEv}</div></div>
+    <div class="sum-tile"><div class="label">Fotos</div><div class="val">${tf}</div></div>
+    <div class="sum-tile"><div class="label">Data</div><div class="val" style="font-size:15px">${appState.data}</div></div>
+  </div>
+  <div class="card">
+    <div class="card-heading"><span class="card-title">Resultado por Senso</span></div>
+    ${CRITERIOS.map((s,i)=>{
+      const t=totalSenso(i);const c=corSenso(i);
+      const nf=s.letras.reduce((a,l)=>a+l.itens.reduce((b,it)=>b+getFotos(i,it.n).length,0),0);
+      return`<div class="result-row">
+        <span class="result-code">${s.codigo}</span>
+        <span class="result-name">${s.senso}</span>
+        ${nf>0?`<span class="photo-count" style="font-size:11px;padding:2px 7px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="11" height="11"><path d="M2 7a2 2 0 012-2h.5l1-2h5l1 2H16a2 2 0 012 2v7a2 2 0 01-2 2H4a2 2 0 01-2-2V7z"/><circle cx="10" cy="11" r="2.5"/></svg> ${nf}</span>`:''}
+        <span class="result-ev">${t===999?'auto':t} ev.</span>
+        <span class="chip ${c}">${corLabel(c)}</span>
+      </div>`;
+    }).join('')}
+    <div class="final-row"><span class="final-label">Resultado Final</span><span class="chip ${final}" style="font-size:14px;padding:6px 16px">${corLabel(final)}</span></div>
+  </div>
+  <div class="card" style="font-size:13px;color:var(--t2);line-height:2.2">
+    <div>Setor: <strong style="color:var(--t1)">${appState.setor}</strong></div>
+    <div>Avaliador: <strong style="color:var(--t1)">${appState.avaliador}</strong></div>
+    <div>Data: <strong style="color:var(--t1)">${appState.data}</strong></div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-outline" onclick="goBack()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M16 10H4M8 5l-5 5 5 5"/></svg> Voltar</button>
+    <button class="btn btn-primary" id="btnSave" onclick="finalizarAvaliacao()">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M4 13v3h12v-3M10 3v9M6 8l4 4 4-4"/></svg> Salvar e Enviar
+    </button>
+  </div>`;
+}
+
+async function finalizarAvaliacao(){
+  const btn=document.getElementById('btnSave');
+  if(btn){btn.disabled=true;btn.textContent='Salvando…';}
+  const payload={
+    setor:appState.setor,avaliador:appState.avaliador,data:appState.data,
+    geradoEm:new Date().toISOString(),
+    sensos:CRITERIOS.map((s,i)=>({
+      codigo:s.codigo,senso:s.senso,total:totalSenso(i),cor:corSenso(i),
+      letras:s.letras.map(l=>({letra:l.letra,nome:l.nome,
+        itens:l.itens.map(it=>({n:it.n,texto:it.texto,evidencias:getEv(i,it.n),fotos:getFotos(i,it.n)}))
+      })),observacoes:appState.observacoes[i]||''
+    })),
+    resultadoFinal:(()=>{const c=[0,1,2,3,4].map(i=>corSenso(i));return c.includes('vermelho')?'vermelho':c.includes('amarelo')?'amarelo':'verde'})()
+  };
+  // Store locally for dashboard
+  storeEvalLocally(payload);
+  await salvarNoDrive(payload);
+  // Reset for new evaluation
+  appState={step:0,setor:'',avaliador:'',data:new Date().toISOString().slice(0,10),evidencias:{},observacoes:{},fotos:{}};
+  showToast('✓ Avaliação concluída!');
+  setTimeout(()=>switchTab('dash'),1200);
+}
+
+// ══════════════════════════════════════════════
+// LOCAL STORAGE FOR DASHBOARD
+// ══════════════════════════════════════════════
+function storeEvalLocally(payload){
+  try{
+    const stored=JSON.parse(localStorage.getItem('5s_evals')||'[]');
+    stored.unshift(payload);
+    localStorage.setItem('5s_evals',JSON.stringify(stored.slice(0,50)));
+  }catch(e){}
+}
+function loadLocalEvals(){
+  try{return JSON.parse(localStorage.getItem('5s_evals')||'[]');}catch(e){return[];}
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+function loadDashboard(){
+  const evals=loadLocalEvals();
+  dashState.evals=evals;
+  renderDashboard();
+}
+
+function renderDashboard(){
+  const d=document.getElementById('dashInner');
+  if(dashState.view==='detail'&&dashState.selected){
+    d.innerHTML=renderDetail(dashState.selected);return;
+  }
+  const evals=dashState.evals;
+  if(evals.length===0){
+    d.innerHTML=`<div class="dash-header"><h2>Dashboard 5S</h2></div>
+    <div class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="8" y="8" width="32" height="32" rx="6"/><path d="M16 24h16M16 32h10"/>
+      </svg>
+      <p>Nenhuma avaliação registrada ainda.<br>Realize a primeira avaliação na aba <strong>Avaliação</strong>.</p>
+    </div>`;return;
+  }
+
+  // KPIs
+  const totalEvals=evals.length;
+  const verdes=evals.filter(e=>e.resultadoFinal==='verde').length;
+  const amarelos=evals.filter(e=>e.resultadoFinal==='amarelo').length;
+  const vermelhos=evals.filter(e=>e.resultadoFinal==='vermelho').length;
+  const ultimaData=evals[0]?.data||'—';
+
+  // Bar chart per setor
+  const setorMap={};
+  evals.forEach(e=>{
+    if(!setorMap[e.setor])setorMap[e.setor]={verde:0,amarelo:0,vermelho:0,total:0};
+    setorMap[e.setor][e.resultadoFinal]++;setorMap[e.setor].total++;
+  });
+
+  const maxBar=Math.max(...Object.values(setorMap).map(v=>v.total),1);
+  const barRows=Object.entries(setorMap).map(([setor,v])=>{
+    const pct=Math.round((v.total/maxBar)*100);
+    const cor=v.vermelho>0?'vermelho':v.amarelo>0?'amarelo':'verde';
+    return`<div class="bar-row">
+      <span class="bar-label" title="${setor}">${setor}</span>
+      <div class="bar-track"><div class="bar-fill ${cor}" style="width:${pct}%"></div></div>
+      <span class="bar-val">${v.total}</span>
+      <span class="chip ${cor}" style="font-size:10px;padding:2px 8px">${corLabel(cor)}</span>
+    </div>`;
+  }).join('');
+
+  const evalCards=evals.map((ev,i)=>{
+    const cores=ev.sensos?ev.sensos.map(s=>s.cor):[];
+    const tf=ev.sensos?ev.sensos.reduce((a,s)=>a+s.letras.reduce((b,l)=>b+l.itens.reduce((c,it)=>c+(it.fotos?it.fotos.length:0),0),0),0):0;
+    return`<div class="eval-card" onclick="openDetail(${i})">
+      <div class="eval-card-top">
+        <div>
+          <div class="eval-setor">${ev.setor}</div>
+          <div class="eval-meta">${ev.data} · ${ev.avaliador}${tf>0?` · 📷 ${tf} foto${tf>1?'s':''}`  :''}</div>
+        </div>
+        <span class="chip ${ev.resultadoFinal}" style="font-size:13px">${corLabel(ev.resultadoFinal)}</span>
+      </div>
+      <div class="eval-sensos">
+        ${ev.sensos?ev.sensos.map(s=>`<span class="mini-chip ${s.cor}">${s.codigo}</span>`).join(''):''}
+      </div>
+    </div>`;
+  }).join('');
+
+  d.innerHTML=`
+  <div class="dash-header">
+    <h2>Dashboard 5S</h2>
+    <span class="chip verde" style="font-size:12px">${totalEvals} avaliação${totalEvals>1?'ões':''}</span>
+  </div>
+  <div class="dash-kpis">
+    <div class="kpi"><div class="kl">Total</div><div class="kv">${totalEvals}</div><div class="ks">avaliações</div></div>
+    <div class="kpi"><div class="kl">Verde</div><div class="kv" style="color:#1D9E75">${verdes}</div><div class="ks">${Math.round(verdes/totalEvals*100)}%</div></div>
+    <div class="kpi"><div class="kl">Amarelo</div><div class="kv" style="color:#854F0B">${amarelos}</div><div class="ks">${Math.round(amarelos/totalEvals*100)}%</div></div>
+    <div class="kpi"><div class="kl">Vermelho</div><div class="kv" style="color:#A32D2D">${vermelhos}</div><div class="ks">${Math.round(vermelhos/totalEvals*100)}%</div></div>
+    <div class="kpi"><div class="kl">Última</div><div class="kv" style="font-size:18px">${ultimaData}</div><div class="ks">${evals[0]?.setor||''}</div></div>
+  </div>
+  <div class="dash-section"><h3>Por Setor</h3><div class="bar-chart">${barRows}</div></div>
+  <div class="dash-section"><h3>Histórico de Avaliações</h3><div class="eval-list">${evalCards}</div></div>`;
+}
+
+function openDetail(i){
+  dashState.view='detail';dashState.selected=dashState.evals[i];
+  renderDashboard();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderDetail(ev){
+  const tf=ev.sensos?ev.sensos.reduce((a,s)=>a+s.letras.reduce((b,l)=>b+l.itens.reduce((c,it)=>c+(it.fotos?it.fotos.length:0),0),0),0):0;
+  const sensosHTML=ev.sensos?ev.sensos.map(s=>`
+    <div class="detail-senso">
+      <div class="detail-senso-head">
+        <span class="senso-badge">${s.codigo}</span>
+        <span style="font-size:14px;font-weight:600;flex:1">${s.senso}</span>
+        <span class="chip ${s.cor}">${corLabel(s.cor)}</span>
+      </div>
+      ${s.letras?s.letras.map(l=>`
+        <div class="letter-header" style="margin-bottom:8px">
+          <span class="letter-tag">${l.letra}</span>
+          <span class="letter-name">${l.nome}</span>
+        </div>
+        ${l.itens?l.itens.map(it=>{
+          const fotosArr=it.fotos||[];
+          return`<div class="detail-item">
+            <div class="detail-item-top">
+              <span class="detail-item-num">${it.n}.</span>
+              <span class="detail-item-text">${it.texto}</span>
+              <span class="detail-ev-badge ${(it.evidencias||0)>0?'has':'zero'}">${it.evidencias||0} ev.</span>
+            </div>
+            ${fotosArr.length>0?`<div class="detail-photos">
+              ${fotosArr.map(src=>`<div class="detail-photo" onclick="openLB('${src}')"><img src="${src}" loading="lazy" alt="Foto evidência"></div>`).join('')}
+            </div>`:''}
+          </div>`;
+        }).join(''):''}
+      `).join(''):''}
+      ${s.observacoes?`<div class="detail-obs">📝 ${s.observacoes}</div>`:''}
+    </div>`).join('') : '<p style="color:var(--tm);font-size:13px">Sem dados de sensos.</p>';
+
+  return`
+  <div class="detail-back" onclick="dashState.view='list';renderDashboard()">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M16 10H4M8 5l-5 5 5 5"/></svg>
+    Voltar ao Dashboard
+  </div>
+  <div class="detail-hero">
+    <div class="detail-title">${ev.setor}</div>
+    <div class="detail-meta">${ev.data} · ${ev.avaliador}${tf>0?` · 📷 ${tf} foto${tf>1?'s':''}`:''}</div>
+    <div class="detail-chips">
+      ${ev.sensos?ev.sensos.map(s=>`<span class="mini-chip ${s.cor}">${s.codigo} ${corLabel(s.cor)}</span>`).join(''):''}
+      <span class="chip ${ev.resultadoFinal}" style="font-size:13px;margin-left:auto">Resultado Final: ${corLabel(ev.resultadoFinal)}</span>
+    </div>
+  </div>
+  ${sensosHTML}`;
+}
+
+// ══════════════════════════════════════════════
+// APP NAV
+// ══════════════════════════════════════════════
+function nextSenso(idx){saveObs(idx);appState.step=idx<4?idx+2:6;render()}
+function goBack(){
+  if(appState.step===1)appState.step=0;
+  else if(appState.step===6)appState.step=5;
+  else appState.step=Math.max(0,appState.step-1);
+  render();
+}
+
+function render(){
+  const pct=(appState.step/6)*100;
+  document.getElementById('progressFill').style.width=pct+'%';
+  // pills
+  const labels=['Dados','1°S','2°S','3°S','4°S','5°S','Resumo'];
+  document.getElementById('stepPills').innerHTML=labels.map((l,i)=>
+    `<div class="step-pill ${i===appState.step?'active':i<appState.step?'done':''}">${l}</div>`).join('');
+  const c=document.getElementById('appContent');
+  if(appState.step===0) c.innerHTML=renderDados();
+  else if(appState.step<=5) c.innerHTML=renderSenso(appState.step-1);
+  else c.innerHTML=renderResumo();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Boot
+render();
+</script>
+</body>
+</html>
